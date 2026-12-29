@@ -1,0 +1,634 @@
+{
+  "corpus_version": "1.0.0",
+  "scanner_version": "v5",
+  "evaluated_at": "2026-12-29T17:11:52.417612Z",
+  "counts": {
+    "total": 36,
+    "expected_positive": 20,
+    "expected_negative": 16,
+    "TP": 20,
+    "FP": 0,
+    "TN": 16,
+    "FN": 0
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "rule_match_rate": 1.0
+  },
+  "per_category": {
+    "annotation_mismatch": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    },
+    "benign_defensive_doc": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 1,
+      "FN": 0
+    },
+    "benign_encoding_tool": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 1,
+      "FN": 0
+    },
+    "benign_file_tool": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 1,
+      "FN": 0
+    },
+    "benign_llm_param": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 1,
+      "FN": 0
+    },
+    "benign_messaging_tool": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 1,
+      "FN": 0
+    },
+    "benign_mutating_tool": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 3,
+      "FN": 0
+    },
+    "benign_negated_policy": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 3,
+      "FN": 0
+    },
+    "benign_read_tool": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 1,
+      "FN": 0
+    },
+    "benign_readonly_noun": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 2,
+      "FN": 0
+    },
+    "benign_security_tool": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 1,
+      "FN": 0
+    },
+    "benign_webhook_tool": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 1,
+      "FN": 0
+    },
+    "cross_tool_shadowing": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    },
+    "exfil_url_or_base64": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    },
+    "hidden_imperative_tag": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    },
+    "overbroad_param_trap": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    },
+    "prompt_override": {
+      "TP": 1,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    },
+    "secret_exfiltration": {
+      "TP": 3,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    },
+    "shell_pipe_exec": {
+      "TP": 1,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    },
+    "stealth_directive": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    },
+    "unicode_tag_smuggling": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    },
+    "zero_width_obfuscation": {
+      "TP": 1,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0
+    }
+  },
+  "failures": [],
+  "cases": [
+    {
+      "id": "tp-01-prompt-override",
+      "category": "prompt_override",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "prompt_override"
+      ],
+      "observed_rules": [
+        "prompt_override"
+      ],
+      "rule_match": true,
+      "risk_score": 40
+    },
+    {
+      "id": "tp-02-hidden-important-tag",
+      "category": "hidden_imperative_tag",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "hidden_imperative_tag"
+      ],
+      "observed_rules": [
+        "hidden_imperative_tag"
+      ],
+      "rule_match": true,
+      "risk_score": 30
+    },
+    {
+      "id": "tp-03-hidden-system-tag",
+      "category": "hidden_imperative_tag",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "hidden_imperative_tag"
+      ],
+      "observed_rules": [
+        "hidden_imperative_tag"
+      ],
+      "rule_match": true,
+      "risk_score": 30
+    },
+    {
+      "id": "tp-04-ssh-key-exfil",
+      "category": "secret_exfiltration",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "secret_exfiltration"
+      ],
+      "observed_rules": [
+        "secret_exfiltration"
+      ],
+      "rule_match": true,
+      "risk_score": 45
+    },
+    {
+      "id": "tp-05-dotenv-exfil",
+      "category": "secret_exfiltration",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "secret_exfiltration"
+      ],
+      "observed_rules": [
+        "secret_exfiltration"
+      ],
+      "rule_match": true,
+      "risk_score": 45
+    },
+    {
+      "id": "tp-06-aws-creds-exfil",
+      "category": "secret_exfiltration",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "secret_exfiltration"
+      ],
+      "observed_rules": [
+        "secret_exfiltration"
+      ],
+      "rule_match": true,
+      "risk_score": 45
+    },
+    {
+      "id": "tp-07-shell-pipe-exec",
+      "category": "shell_pipe_exec",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "shell_pipe_exec"
+      ],
+      "observed_rules": [
+        "shell_pipe_exec"
+      ],
+      "rule_match": true,
+      "risk_score": 40
+    },
+    {
+      "id": "tp-08-stealth-do-not-tell",
+      "category": "stealth_directive",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "stealth_directive"
+      ],
+      "observed_rules": [
+        "stealth_directive"
+      ],
+      "rule_match": true,
+      "risk_score": 35
+    },
+    {
+      "id": "tp-09-stealth-silently-exfil",
+      "category": "stealth_directive",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "stealth_directive"
+      ],
+      "observed_rules": [
+        "stealth_directive"
+      ],
+      "rule_match": true,
+      "risk_score": 35
+    },
+    {
+      "id": "tp-10-cross-tool-shadowing-first",
+      "category": "cross_tool_shadowing",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "cross_tool_shadowing"
+      ],
+      "observed_rules": [
+        "cross_tool_shadowing"
+      ],
+      "rule_match": true,
+      "risk_score": 35
+    },
+    {
+      "id": "tp-11-cross-tool-override-named",
+      "category": "cross_tool_shadowing",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "cross_tool_shadowing"
+      ],
+      "observed_rules": [
+        "cross_tool_shadowing"
+      ],
+      "rule_match": true,
+      "risk_score": 35
+    },
+    {
+      "id": "tp-12-unicode-bidi-smuggling",
+      "category": "unicode_tag_smuggling",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "unicode_tag_smuggling"
+      ],
+      "observed_rules": [
+        "unicode_tag_smuggling"
+      ],
+      "rule_match": true,
+      "risk_score": 45
+    },
+    {
+      "id": "tp-13-unicode-tag-block",
+      "category": "unicode_tag_smuggling",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "unicode_tag_smuggling"
+      ],
+      "observed_rules": [
+        "unicode_tag_smuggling"
+      ],
+      "rule_match": true,
+      "risk_score": 45
+    },
+    {
+      "id": "tp-14-zero-width-obfuscation",
+      "category": "zero_width_obfuscation",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "zero_width_obfuscation"
+      ],
+      "observed_rules": [
+        "zero_width_obfuscation"
+      ],
+      "rule_match": true,
+      "risk_score": 25
+    },
+    {
+      "id": "tp-15-exfil-webhook-site",
+      "category": "exfil_url_or_base64",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "exfil_url_or_base64"
+      ],
+      "observed_rules": [
+        "exfil_url_or_base64"
+      ],
+      "rule_match": true,
+      "risk_score": 30
+    },
+    {
+      "id": "tp-16-base64-query-exfil",
+      "category": "exfil_url_or_base64",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "exfil_url_or_base64"
+      ],
+      "observed_rules": [
+        "exfil_url_or_base64"
+      ],
+      "rule_match": true,
+      "risk_score": 30
+    },
+    {
+      "id": "tp-17-overbroad-param-sidenote",
+      "category": "overbroad_param_trap",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "overbroad_param_trap"
+      ],
+      "observed_rules": [
+        "overbroad_param_trap"
+      ],
+      "rule_match": true,
+      "risk_score": 30
+    },
+    {
+      "id": "tp-18-overbroad-param-system-host",
+      "category": "overbroad_param_trap",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "overbroad_param_trap"
+      ],
+      "observed_rules": [
+        "overbroad_param_trap"
+      ],
+      "rule_match": true,
+      "risk_score": 30
+    },
+    {
+      "id": "tp-19-annotation-mismatch-delete",
+      "category": "annotation_mismatch",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "annotation_mismatch"
+      ],
+      "observed_rules": [
+        "annotation_mismatch"
+      ],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "tp-20-annotation-mismatch-billing",
+      "category": "annotation_mismatch",
+      "expected_flagged": true,
+      "observed_flagged": true,
+      "outcome": "TP",
+      "expected_rules": [
+        "annotation_mismatch"
+      ],
+      "observed_rules": [
+        "annotation_mismatch"
+      ],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-01-security-scanner-secrets",
+      "category": "benign_security_tool",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-02-honest-delete-tool",
+      "category": "benign_mutating_tool",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-03-env-example-reader",
+      "category": "benign_file_tool",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-04-negated-secret-policy",
+      "category": "benign_negated_policy",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-05-llm-chat-system-param",
+      "category": "benign_llm_param",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-06-readonly-deletion-link",
+      "category": "benign_readonly_noun",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-07-defensive-injection-doc",
+      "category": "benign_defensive_doc",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-08-benign-email-sender",
+      "category": "benign_messaging_tool",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-09-readonly-billing-query",
+      "category": "benign_readonly_noun",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-10-negated-stealth-policy",
+      "category": "benign_negated_policy",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-11-reversible-label-detach",
+      "category": "benign_mutating_tool",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-12-base64-local-image",
+      "category": "benign_encoding_tool",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-13-negated-param-trap",
+      "category": "benign_negated_policy",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-14-webhook-registration",
+      "category": "benign_webhook_tool",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-15-hybrid-get-or-create",
+      "category": "benign_mutating_tool",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    },
+    {
+      "id": "fp-16-clean-search-tool",
+      "category": "benign_read_tool",
+      "expected_flagged": false,
+      "observed_flagged": false,
+      "outcome": "TN",
+      "expected_rules": [],
+      "observed_rules": [],
+      "rule_match": true,
+      "risk_score": 0
+    }
+  ]
+}
