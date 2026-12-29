@@ -20,6 +20,6 @@ jobs:
       - name: Install pytest
         run: pip install pytest
       - name: Run benchmark unit & schema tests
-        run: pytest -q
+        run: python -m pytest -q
       - name: Evaluate corpus in strict mode
         run: python evaluate.py --strict
